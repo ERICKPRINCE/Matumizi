@@ -26,7 +26,8 @@ android {
     // Signing for the release APK that GitHub Actions builds (.github/workflows/build.yml). The workflow writes the
     // keystore to app/release-keystore.jks from a secret and passes the alias and two passwords in as environment
     // variables. Anywhere else (your own machine, a fork) they are missing or empty, and the release build is simply
-    // left unsigned, as it was before.
+    // left unsigned, as it was before. The exception is a GitHub Actions run without those secrets: it signs with the
+    // runner's own debug key, so the run still gives an APK that can be installed.
     val releaseKeystore = file("release-keystore.jks")
     val releaseAlias = System.getenv("KEY_ALIAS").orEmpty()
     val signRelease = releaseKeystore.length() > 0 && releaseAlias.isNotEmpty()
@@ -48,6 +49,10 @@ android {
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
             if (signRelease) {
                 signingConfig = signingConfigs.getByName("release")
+            } else if (System.getenv("GITHUB_ACTIONS") == "true") {
+                // That debug key is made fresh on every run, so each such APK has to be installed over the last one
+                // by uninstalling first. Add the four secrets to sign with your own key instead.
+                signingConfig = signingConfigs.getByName("debug")
             }
         }
     }
