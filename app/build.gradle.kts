@@ -23,10 +23,32 @@ android {
         versionName = "1.0"
     }
 
+    // Signing for the release APK that GitHub Actions builds (.github/workflows/build.yml). The workflow writes the
+    // keystore to app/release-keystore.jks from a secret and passes the alias and two passwords in as environment
+    // variables. Anywhere else (your own machine, a fork) they are missing or empty, and the release build is simply
+    // left unsigned, as it was before.
+    val releaseKeystore = file("release-keystore.jks")
+    val releaseAlias = System.getenv("KEY_ALIAS").orEmpty()
+    val signRelease = releaseKeystore.length() > 0 && releaseAlias.isNotEmpty()
+
+    signingConfigs {
+        if (signRelease) {
+            create("release") {
+                storeFile = releaseKeystore
+                storePassword = System.getenv("STORE_PASSWORD")
+                keyAlias = releaseAlias
+                keyPassword = System.getenv("KEY_PASSWORD")
+            }
+        }
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = false
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+            if (signRelease) {
+                signingConfig = signingConfigs.getByName("release")
+            }
         }
     }
 

@@ -8,3 +8,7 @@
 .externalNativeBuild
 .cxx
 app/build/
+
+# Signing keys never go in git. CI writes app/release-keystore.jks itself from a secret.
+*.jks
+*.keystore
