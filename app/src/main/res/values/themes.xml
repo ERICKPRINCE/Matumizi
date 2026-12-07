@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The screens are drawn by Compose; this theme only styles the window around them. -->
+    <style name="Theme.Matumizi" parent="android:Theme.Material.Light.NoActionBar" />
+</resources>

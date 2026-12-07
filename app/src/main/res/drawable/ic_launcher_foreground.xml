@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- receipt with a torn bottom edge -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M36,28h36v52l-6,-4 -6,4 -6,-4 -6,4 -6,-4 -6,4z" />
+    <!-- lines on the receipt -->
+    <path
+        android:fillColor="#0B6E3A"
+        android:pathData="M42,37h24v4h-24z" />
+    <path
+        android:fillColor="#0B6E3A"
+        android:pathData="M42,47h24v4h-24z" />
+    <path
+        android:fillColor="#0B6E3A"
+        android:pathData="M42,57h14v4h-14z" />
+</vector>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Matumizi</string>
+    <string name="channel_ask">Reason requests</string>
+    <string name="channel_ask_desc">Pops up after each M-Pesa payment so you can say what it was for.</string>
+    <string name="channel_quiet">Saved and auto-filled</string>
+    <string name="channel_quiet_desc">Quiet confirmations after a reason is saved or filled in for you.</string>
+    <string name="reply_hint">What was it for?</string>
+    <string name="action_reason">Add reason</string>
+    <string name="action_change_reason">Change reason</string>
+    <string name="public_title">M-Pesa payment</string>
+    <string name="public_text">Unlock to say what it was for</string>
+</resources>
