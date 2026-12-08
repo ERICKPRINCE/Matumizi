@@ -362,6 +362,12 @@ Rules for this stage (the "no shortcuts" part):
     battery saver is (`TouchFeel`, tested), a "Try the taps" button that plays the three in turn, and a button to the
     phone's sound settings. The battery-saver line rests on what phone owners report, not on an official page, so the
     card says "many phones". 274 unit tests pass. Not yet confirmed on the phone: see section 6.
+12. **Haptics fix, second round** ◐ (7 Dec): after stage 11 the phone reported that pull to refresh no longer
+    vibrated. It had been felt in the first build (`GestureThresholdActivate` on reaching the threshold, `GestureEnd`
+    on letting go) and went quiet when the taps moved to the three classic view types. Every tap is now built from
+    the pair that was felt: light is `GestureEnd`, medium is `GestureThresholdActivate`, and firm is the medium one
+    twice, 90 ms apart, because no third type is known to be felt. The classic types are no longer used. Not yet
+    confirmed on the phone: see section 6.
 
 ## 5. How each stage is checked
 
@@ -454,10 +460,9 @@ that newer Kotlin has removed (such as `toLowerCase()` or `sumBy`).
   before it stops.
 - ~~Which tick haptic constants exist on which Compose UI version.~~ They exist (since 1.8), but that was the wrong
   question: on the first real phone (a Samsung, 5 Dec) none of them was felt. They were replaced on 6 Dec (stage 11).
-- Which of the three taps (light, medium, firm) can be felt on your phone, and whether the silence on 5 Dec was the
-  tick types or the phone's own settings (touch vibration, its strength slider, or battery saver). The Vibration card
-  in Settings is there to tell these apart. If the firm one is felt and the light one is not, the light and medium
-  ones need to be made firmer.
+- Whether every tap is felt on your phone now that all of them are built from the pair the pull was felt with
+  (stage 12), and whether the doubled "firm" one reads as firmer. The Vibration card in Settings plays light, medium
+  and firm in turn and says whether the phone's own settings (touch vibration, battery saver) let taps through.
 - ~~Units of `GraphicsLayerScope.cameraDistance`.~~ Settled (4 Dec): the reference says it is expressed in pixels, must be
   positive and defaults to `DefaultCameraDistance`. The ring leaves it at the default; no number is set by hand.
 - Whether a tap lands on the ring while it is part-way through its turn, and how the default perspective looks at its

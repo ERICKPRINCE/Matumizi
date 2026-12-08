@@ -19,7 +19,8 @@ these six show at once whether the big pieces work, and the stages below have th
 - [ ] Tap the big ring: it turns over to show how the number adds up. Tap again: it turns back.
 - [ ] Tap Insights, then Settings, then Home: the screens fade through and nothing sticks half-way.
 - [ ] Settings > Vibration says whether your phone lets touch vibration through. Tap **Try the taps**: you should
-      feel three taps one after another (light, medium, firm). Tell me which of the three you feel: all, some or none.
+      feel three taps one after another (light, medium, and a firm double press). Tell me which of the three you feel:
+      all, some or none.
 
 ## Stage 5: the ring follows you down, and the chart talks to the list
 

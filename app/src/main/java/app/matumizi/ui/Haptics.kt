@@ -4,10 +4,12 @@ import android.content.Context
 import android.os.PowerManager
 import android.os.Vibrator
 import android.provider.Settings
-import android.view.HapticFeedbackConstants
 import android.view.View
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
+import androidx.compose.ui.hapticfeedback.HapticFeedback
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalView
 import app.matumizi.core.DayMilestone
 import app.matumizi.core.TouchFeel
@@ -15,23 +17,26 @@ import app.matumizi.core.TouchFeel
 /**
  * The small taps in the hand that go with the movement.
  *
- * They are asked for through the view with the three feedback types every phone maker tunes for its own motor, because
- * the keyboard and the navigation buttons use them: a keyboard tap, a virtual-key press and a long press. The first
- * version used Compose's newer types (segment tick, the toggles, the gesture thresholds), most of which need Android 14,
- * and on the first phone it was tried on (a Samsung) nothing could be felt.
+ * Every tap is built from the two feedback types that were felt on the first phone this was tried on (a Samsung): the
+ * pull to look for payments used [HapticFeedbackType.GestureThresholdActivate] when it was long enough and
+ * [HapticFeedbackType.GestureEnd] on letting go. Stage 11 moved everything to the three classic view types (keyboard
+ * tap, virtual key, long press) and the pull went quiet on that phone, so those are no longer used.
  *
  * Android still decides whether a tap is felt: it follows the phone's own touch-vibration setting and is held back
  * by battery saver. [readTouchFeel] reports what can be seen of that, for Settings.
  */
-class Haptics(private val view: View) {
-    /** The lightest tap. */
-    fun light() = tap(HapticFeedbackConstants.KEYBOARD_TAP)
+class Haptics(private val view: View, private val feedback: HapticFeedback) {
+    /** The lightest tap: what the pull gives on letting go. */
+    fun light() = feedback.performHapticFeedback(HapticFeedbackType.GestureEnd)
 
-    /** A clearer tap. */
-    fun medium() = tap(HapticFeedbackConstants.VIRTUAL_KEY)
+    /** A clearer tap: what the pull gives on reaching its threshold. */
+    fun medium() = feedback.performHapticFeedback(HapticFeedbackType.GestureThresholdActivate)
 
-    /** The firmest press the system offers. */
-    fun firm() = tap(HapticFeedbackConstants.LONG_PRESS)
+    /** The firmest press there is: the clearer tap twice, a moment apart. */
+    fun firm() {
+        medium()
+        view.postDelayed({ medium() }, FIRM_GAP_MS)
+    }
 
     /** Moving from one day to the next while scrubbing the week. */
     fun segment() = light()
@@ -59,15 +64,16 @@ class Haptics(private val view: View) {
         if (toBack) medium() else light()
     }
 
-    private fun tap(feedback: Int) {
-        view.performHapticFeedback(feedback)
+    private companion object {
+        const val FIRM_GAP_MS = 90L
     }
 }
 
 @Composable
 fun rememberHaptics(): Haptics {
     val view = LocalView.current
-    return remember(view) { Haptics(view) }
+    val feedback = LocalHapticFeedback.current
+    return remember(view, feedback) { Haptics(view, feedback) }
 }
 
 /**
